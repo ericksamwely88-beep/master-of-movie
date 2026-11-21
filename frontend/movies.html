@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="movie-api-url" content="">
+  <title>Movies — Master of Movie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./ui.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body data-page="movies">
+  <header class="site-header">
+    <a class="brand" href="./movies.html" aria-label="Master of Movie home"><span class="brand-mark">M<span>✦</span></span><span class="brand-name">MASTER <b>OF MOVIE</b></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="./movies.html">Movies</a><a class="nav-link" href="./dashboard.html">Dashboard</a><a class="nav-link" href="./bookings.html">My bookings</a><a class="nav-link" href="./support.html">Support</a>
+    </nav>
+    <div class="header-actions"><a class="button button-outline" data-account-link href="./login.html">Sign in</a><a class="button button-primary header-cta" href="#movies">Browse movies <span aria-hidden="true">↗</span></a></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NIGHT. YOUR MOVIE.</p>
+        <h1>Great stories<br>start <em>here.</em></h1>
+        <p class="hero-description">Discover movies you will love. Choose a favorite, then book it in just a few easy steps.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#movies">Explore movies <span aria-hidden="true">→</span></a><span class="hero-note"><span class="live-dot"></span> New movies every week</span></div>
+        <div class="hero-stats"><div><strong id="hero-movie-count">--</strong><span>Available movies</span></div><span class="stat-divider"></span><div><strong>HD</strong><span>Quality entertainment</span></div><span class="stat-divider"></span><div><strong>24/7</strong><span>Online bookings</span></div></div>
+      </div>
+      <div class="hero-art" aria-label="Master of Movie"><div class="hero-image"></div><div class="hero-vignette"></div><div class="hero-image-caption"><span class="caption-kicker">YOUR ENTERTAINMENT STARTS HERE</span><h2>Great stories</h2><div class="caption-meta"><span>Movies</span><i></i><span>For everyone</span></div></div><div class="hero-tag"><span>✦</span> MASTER OF MOVIE</div><div class="hero-index">HD <span>/ 4K</span></div></div>
+      <div class="hero-decoration" aria-hidden="true">M</div>
+    </section>
+    <section class="catalog-section" id="movies">
+      <div class="section-top"><div><p class="eyebrow"><span class="eyebrow-line"></span> FIND YOUR NEXT FAVORITE</p><h2>Trending <em>movies</em></h2></div>
+        <div class="catalog-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="movie-search" type="search" placeholder="Search movies..." aria-label="Search movies"><kbd>/</kbd></label><label class="sort-box"><span class="sr-only">Sort movies</span><select id="movie-sort"><option value="popular">Most popular</option><option value="newest">Newest first</option><option value="az">Title A–Z</option></select></label></div>
+      </div>
+      <div class="filter-row" id="genres" aria-label="Filter by genre"><span class="filter-label">FILTER:</span><div class="genre-filters" id="genre-filters"></div><span class="results-count" id="results-count"></span></div>
+      <div class="api-message hidden" id="api-message" role="status"></div>
+      <div class="movie-grid" id="movie-grid" aria-live="polite"></div>
+      <div class="empty-state hidden" id="empty-state"><span>⌕</span><h3>No movies found</h3><p>Try a different search or genre.</p><button class="text-button" id="clear-filters">Clear filters</button></div>
+    </section>
+    <section class="promo-banner" id="about"><div class="promo-icon">✦</div><div><p class="eyebrow">YOUR ENTERTAINMENT STARTS HERE</p><h2>Great movies. <em>Real feelings.</em></h2><p>Choose your next movie and book in just a few steps.</p></div><a href="#movies" class="button button-light">Browse movies <span aria-hidden="true">→</span></a><div class="promo-glow" aria-hidden="true"></div></section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="./movies.html"><span class="brand-mark">M<span>✦</span></span><span class="brand-name">MASTER <b>OF MOVIE</b></span></a><p>Great stories, always. © 2026 Master of Movie.</p><a href="./support.html">Contact support <span aria-hidden="true">↗</span></a></footer>
+  <dialog class="trailer-dialog" id="trailer-dialog" aria-labelledby="trailer-title">
+    <div class="trailer-modal">
+      <button class="dialog-close" type="button" aria-label="Close trailer">×</button>
+      <p class="eyebrow"><span class="eyebrow-line"></span> NOW PLAYING</p>
+      <h2 id="trailer-title"></h2>
+      <div id="trailer-player"></div>
+      <p class="form-feedback" id="trailer-error" role="alert"></p>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

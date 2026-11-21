@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="movie-api-url" content="">
+  <meta name="movie-customer-url" content="">
+  <title>Movies — Master of Movie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./ui.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body data-admin-page="movies">
+  <header class="site-header">
+    <a class="brand" data-customer-link href="/frontend/"><span class="brand-mark">M<span>✦</span></span><span class="brand-name">MASTER <b>OF MOVIE</b></span></a>
+    <nav class="admin-page-nav" aria-label="Admin pages"><a class="admin-page-tab" href="./dashboard.html">Dashboard</a><a class="admin-page-tab active" href="./movies.html">Movies</a><a class="admin-page-tab" href="./bookings.html">Bookings</a><a class="admin-page-tab" href="./messages.html">Messages</a><a class="admin-page-tab" href="./online.html">Online</a></nav>
+    <div class="header-actions"><a class="button button-outline" data-customer-link href="/frontend/">Customer site</a><button class="button button-outline" id="admin-logout" type="button">Sign out</button></div>
+  </header>
+  <main class="admin-main">
+    <section class="admin-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> MOVIE LIBRARY</p><h1>Movies <em>& publishing.</em></h1><p>Publish a movie for customers.</p></div><div class="admin-date"><span class="live-dot"></span><span id="admin-connection-status">Connecting...</span></div></section>
+    <div class="api-message hidden" id="admin-api-message" role="status"></div>
+    <section class="admin-section active"><div class="admin-layout">
+      <section class="admin-panel movie-management"><div class="panel-heading"><div><p class="eyebrow">YOUR LIBRARY</p><h2>Published movies</h2></div><span class="panel-count" id="library-count">0 movies</span></div><div class="admin-movie-list" id="admin-movie-list"></div><div class="admin-empty hidden" id="admin-empty">No movies yet.</div></section>
+      <section class="admin-panel add-movie-panel"><div class="panel-heading"><div><p class="eyebrow">PUBLISH TO CUSTOMERS</p><h2>Add a movie</h2></div><span class="add-icon">＋</span></div>
+        <form id="add-movie-form" class="admin-form">
+          <label>Movie title<input name="title" type="text" placeholder="e.g. The Last Journey" required maxlength="60"></label>
+          <div class="form-row"><label>Content type<select name="contentType" id="movie-content-type" required><option value="movie">Movie (single)</option><option value="series">Series</option></select></label><label>Year<input name="year" type="number" min="1900" max="2099" value="2026" required></label></div>
+          <fieldset class="genre-fieldset">
+            <legend>Genres <span class="optional">(select all that apply)</span></legend>
+            <div class="genre-checkboxes" id="genre-checkboxes"></div>
+            <div class="custom-genre-row">
+              <label for="custom-genre">Add a genre not listed</label>
+              <div><input id="custom-genre" type="text" maxlength="40" placeholder="e.g. Supernatural"><button class="button button-outline" id="add-custom-genre" type="button">Add genre</button></div>
+            </div>
+          </fieldset>
+          <div class="form-row"><label id="duration-field">Duration (minutes)<input name="duration" type="number" min="1" max="999" placeholder="120" required></label><label>Rating (1–10)<input name="rating" type="number" min="1" max="10" step="0.1" value="8.0" required></label></div>
+          <label>Description<textarea name="description" rows="3" placeholder="A short movie description..." required maxlength="240"></textarea></label>
+          <label>Poster image <span class="optional">(JPEG, PNG, WebP · max 50 MB)</span><input name="posterFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+          <label>Poster image URL <span class="optional">(optional)</span><input name="image" type="url" placeholder="https://..."></label>
+          <label>Trailer URL <span class="optional">(optional · YouTube or Cloudinary)</span><input name="trailer" type="url" placeholder="https://www.youtube.com/watch?v=... or https://res.cloudinary.com/.../video/upload/...mp4"></label>
+          <p class="trailer-hint">Paste a YouTube link (watch?v=…, youtu.be/…, or embed/…) or a Cloudinary video URL. The video plays directly from the source—no file upload needed.</p>
+          <label>Movie trailer file <span class="optional">(MP4, WebM, MOV · max 50 MB · optional alternative)</span><input name="trailerFile" type="file" accept="video/mp4,video/webm,video/quicktime"></label>
+          <button class="button button-primary add-submit" type="submit">＋ &nbsp; Publish movie</button><p class="form-feedback" id="admin-feedback" role="status"></p>
+        </form>
+      </section>
+    </div></section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" data-customer-link href="/frontend/"><span class="brand-mark">M<span>✦</span></span><span class="brand-name">MASTER <b>OF MOVIE</b></span></a><p>Great stories, always. © 2026 Master of Movie.</p></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

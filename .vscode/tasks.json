@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Master of Movie API",
+      "type": "process",
+      "command": "python3",
+      "args": ["server/start.py"],
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "master-of-movie-api",
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "endsPattern": "^Master of Movie API listening at "
+        }
+      }
+    },
+    {
+      "label": "Open Master of Movie",
+      "type": "process",
+      "command": "python3",
+      "args": ["server/open_site.py"],
+      "dependsOn": ["Start Master of Movie API"],
+      "dependsOrder": "sequence",
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

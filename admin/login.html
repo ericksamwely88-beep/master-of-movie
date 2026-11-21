@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="movie-api-url" content="">
+  <meta name="movie-customer-url" content="">
+  <title>Admin Login — Master of Movie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./ui.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body data-admin-page="login">
+  <main class="admin-login-wrap">
+    <form class="admin-login-panel" id="admin-login-form">
+      <a class="brand" data-customer-link href="/frontend/">
+        <span class="brand-mark">M<span>✦</span></span>
+        <span class="brand-name">MASTER <b>OF MOVIE</b></span>
+      </a>
+      <p class="eyebrow"><span class="eyebrow-line"></span> ADMIN AREA</p>
+      <h1>Sign in to the <em>dashboard.</em></h1>
+      <p class="login-description">Sign in to manage movies, bookings, messages and online customers.</p>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="button button-primary order-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      <p class="form-feedback" id="login-feedback" role="status"></p>
+    </form>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

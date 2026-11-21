@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="movie-api-url" content="">
+  <meta name="movie-customer-url" content="">
+  <title>Bookings — Master of Movie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./ui.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body data-admin-page="orders">
+  <header class="site-header"><a class="brand" data-customer-link href="/frontend/"><span class="brand-mark">M<span>✦</span></span><span class="brand-name">MASTER <b>OF MOVIE</b></span></a><nav class="admin-page-nav" aria-label="Admin pages"><a class="admin-page-tab" href="./dashboard.html">Dashboard</a><a class="admin-page-tab" href="./movies.html">Movies</a><a class="admin-page-tab active" href="./bookings.html">Bookings</a><a class="admin-page-tab" href="./messages.html">Messages</a><a class="admin-page-tab" href="./online.html">Online</a></nav><div class="header-actions"><a class="button button-outline" data-customer-link href="/frontend/">Customer site</a><button class="button button-outline" id="admin-logout" type="button">Sign out</button></div></header>
+  <main class="admin-main"><section class="admin-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> CUSTOMER ORDERS</p><h1>Bookings <em>received.</em></h1><p>Review customer requests.</p></div><div class="admin-date"><span class="live-dot"></span><span id="admin-connection-status">Connecting...</span></div></section><div class="api-message hidden" id="admin-api-message" role="status"></div>
+    <section class="admin-section active"><section class="admin-panel orders-panel"><div class="panel-heading"><div><p class="eyebrow">ALL BOOKINGS</p><h2>Customer bookings</h2></div><span class="panel-count" id="orders-count">0 bookings</span></div><div class="orders-table-wrap"><table class="orders-table"><thead><tr><th>MOVIE</th><th>CUSTOMER</th><th>PHONE</th><th>COPIES</th><th>DATE</th><th>STATUS</th></tr></thead><tbody id="orders-body"></tbody></table><div class="admin-empty hidden" id="orders-empty">No bookings yet.</div></div></section></section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" data-customer-link href="/frontend/"><span class="brand-mark">M<span>✦</span></span><span class="brand-name">MASTER <b>OF MOVIE</b></span></a><p>Great stories, always. © 2026 Master of Movie.</p></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

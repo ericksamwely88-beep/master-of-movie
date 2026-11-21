@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="movie-api-url" content="">
+  <title>Book a movie — Master of Movie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./ui.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body data-page="booking">
+  <header class="site-header"><a class="brand" href="./movies.html"><span class="brand-mark">M<span>✦</span></span><span class="brand-name">MASTER <b>OF MOVIE</b></span></a><nav class="main-nav" aria-label="Main navigation"><a class="nav-link" href="./movies.html">Movies</a><a class="nav-link" href="./dashboard.html">Dashboard</a><a class="nav-link active" href="./bookings.html">My bookings</a><a class="nav-link" href="./support.html">Support</a></nav><div class="header-actions"><button class="button button-outline" id="customer-logout" type="button">Sign out</button></div></header>
+  <main class="customer-dashboard customer-dashboard-page booking-page">
+    <section class="section-top dashboard-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> MOVIE RESERVATION</p><h1>Confirm your <em>booking.</em></h1><p class="support-intro">Choose the movie and number of copies to submit your booking.</p></div><div class="customer-status" id="customer-status">Checking your account...</div></section>
+    <div class="api-message hidden" id="api-message" role="status"></div>
+    <section class="customer-card booking-form-card">
+      <form class="customer-auth-form" id="booking-form">
+        <label>Movie<select id="booking-movie-id" name="movieId" required></select></label>
+        <p class="booking-movie-summary" id="booking-movie">Loading movie details...</p>
+        <label>Number of copies<select name="quantity"><option value="1">1 copy</option><option value="2">2 copies</option><option value="3">3 copies</option></select></label>
+        <button class="button button-primary order-submit" type="submit">Submit booking <span aria-hidden="true">→</span></button>
+        <p class="form-feedback" id="booking-feedback" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="./movies.html"><span class="brand-mark">M<span>✦</span></span><span class="brand-name">MASTER <b>OF MOVIE</b></span></a><p>Great stories, always. © 2026 Master of Movie.</p><a href="./movies.html">Browse movies <span aria-hidden="true">↗</span></a></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

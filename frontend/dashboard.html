@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="movie-api-url" content="">
+  <title>Dashboard — Master of Movie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./ui.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <header class="site-header"><a class="brand" href="./movies.html"><span class="brand-mark">M<span>✦</span></span><span class="brand-name">MASTER <b>OF MOVIE</b></span></a><nav class="main-nav" aria-label="Main navigation"><a class="nav-link" href="./movies.html">Movies</a><a class="nav-link active" href="./dashboard.html">Dashboard</a><a class="nav-link" href="./bookings.html">My bookings</a><a class="nav-link" href="./support.html">Support</a></nav><div class="header-actions"><button class="button button-outline" id="customer-logout" type="button">Sign out</button></div></header>
+  <main class="customer-dashboard customer-dashboard-page">
+    <section class="section-top dashboard-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR ACCOUNT</p><h1>Customer <em>dashboard.</em></h1></div><div class="customer-status" id="customer-status">Loading your account...</div></section>
+    <section class="customer-profile customer-profile-card"><span class="customer-avatar" id="customer-avatar">M</span><div><strong id="customer-name"></strong><span id="customer-email"></span></div><span class="customer-status" id="presence-status">Account active</span></section>
+    <div class="customer-dashboard-grid">
+      <section class="customer-card"><div class="panel-heading"><div><p class="eyebrow">BOOKING ACTIVITY</p><h2>Recent bookings</h2></div><a class="text-button" href="./bookings.html">View all →</a></div><span class="panel-count" id="my-order-count">0 bookings</span><div class="my-orders-list" id="my-orders-list"></div></section>
+      <section class="customer-card"><div class="panel-heading"><div><p class="eyebrow">NEED HELP?</p><h2>Customer support</h2></div><span class="live-dot"></span></div><p class="support-intro">Questions about movies or bookings? Our support team is ready to help.</p><a class="button button-primary" href="./support.html">Open support chat <span aria-hidden="true">→</span></a></section>
+    </div>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="./movies.html"><span class="brand-mark">M<span>✦</span></span><span class="brand-name">MASTER <b>OF MOVIE</b></span></a><p>Great stories, always. © 2026 Master of Movie.</p><a href="./movies.html">Browse movies <span aria-hidden="true">↗</span></a></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

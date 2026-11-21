@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="movie-api-url" content="">
+  <meta name="movie-customer-url" content="">
+  <title>Messages — Master of Movie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./ui.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body data-admin-page="messages">
+  <header class="site-header"><a class="brand" data-customer-link href="/frontend/"><span class="brand-mark">M<span>✦</span></span><span class="brand-name">MASTER <b>OF MOVIE</b></span></a><nav class="admin-page-nav" aria-label="Admin pages"><a class="admin-page-tab" href="./dashboard.html">Dashboard</a><a class="admin-page-tab" href="./movies.html">Movies</a><a class="admin-page-tab" href="./bookings.html">Bookings</a><a class="admin-page-tab active" href="./messages.html">Messages</a><a class="admin-page-tab" href="./online.html">Online</a></nav><div class="header-actions"><a class="button button-outline" data-customer-link href="/frontend/">Customer site</a><button class="button button-outline" id="admin-logout" type="button">Sign out</button></div></header>
+  <main class="admin-main"><section class="admin-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> CUSTOMER SUPPORT</p><h1>Messages <em>& support.</em></h1><p>Reply to customer questions.</p></div><div class="admin-date"><span class="live-dot"></span><span id="admin-connection-status">Connecting...</span></div></section><div class="api-message hidden" id="admin-api-message" role="status"></div>
+    <section class="admin-section active"><section class="admin-panel messages-panel"><div class="panel-heading"><div><p class="eyebrow">CUSTOMER CONVERSATIONS</p><h2>Customer messages</h2></div><span class="panel-count" id="conversations-count">0 conversations</span></div><div class="messages-layout"><div class="conversation-list" id="conversation-list"></div><div class="admin-chat"><div class="admin-chat-heading" id="admin-chat-heading">Select a customer</div><div class="admin-chat-messages" id="admin-chat-messages"></div><form class="chat-form" id="admin-reply-form"><label class="sr-only" for="admin-reply-input">Reply to customer</label><input id="admin-reply-input" name="content" maxlength="1000" placeholder="Write a reply..." required disabled><button class="button button-primary" type="submit" disabled>Reply <span aria-hidden="true">→</span></button></form></div></div></section></section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" data-customer-link href="/frontend/"><span class="brand-mark">M<span>✦</span></span><span class="brand-name">MASTER <b>OF MOVIE</b></span></a><p>Great stories, always. © 2026 Master of Movie.</p></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

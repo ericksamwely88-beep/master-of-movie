@@ -1,0 +1,11 @@
+# Local database and uploads (not for repo)
+server/movies.sqlite3
+server/movies.sqlite3-shm
+server/movies.sqlite3-wal
+server/uploads/
+server/__pycache__/
+*.pyc
+.env
+.DS_Store
+# Render / deployment
+render.yaml

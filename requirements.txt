@@ -1,0 +1,2 @@
+# Python standard library only — no external packages required
+# server/app.py uses: http.server, sqlite3, threading, hashlib, hmac, json, os, pathlib, urllib, etc.

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="movie-api-url" content="">
+  <title>Sign in — Master of Movie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./ui.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body data-page="login">
+  <header class="site-header"><a class="brand" href="./movies.html"><span class="brand-mark">M<span>✦</span></span><span class="brand-name">MASTER <b>OF MOVIE</b></span></a><nav class="main-nav" aria-label="Main navigation"><a class="nav-link" href="./movies.html">Movies</a><a class="nav-link" href="./dashboard.html">Dashboard</a><a class="nav-link" href="./bookings.html">My bookings</a><a class="nav-link" href="./support.html">Support</a></nav></header>
+  <main class="customer-auth-wrap">
+    <form class="customer-auth-panel" id="customer-auth-form">
+      <p class="eyebrow"><span class="eyebrow-line"></span> CUSTOMER ACCOUNT</p><h1 id="auth-title">Sign in to your account.</h1><p class="login-description" id="auth-description">Sign in to book movies, check your bookings and contact support.</p>
+      <div class="auth-mode-switch"><button class="filter-chip active" type="button" data-auth-mode="login">Sign in</button><button class="filter-chip" type="button" data-auth-mode="register">Create account</button></div>
+      <label id="auth-name-label" class="hidden">Full name<input name="name" type="text" autocomplete="name" maxlength="80"></label>
+      <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+      <label id="auth-phone-label" class="hidden">Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="20"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required></label>
+      <button class="button button-primary order-submit" type="submit">Sign in <span aria-hidden="true">→</span></button><p class="form-feedback" id="auth-feedback" role="status"></p>
+      <p class="auth-back-link">New here? <button class="text-button" type="button" data-auth-mode="register">Create an account</button></p>
+    </form>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="./movies.html"><span class="brand-mark">M<span>✦</span></span><span class="brand-name">MASTER <b>OF MOVIE</b></span></a><p>Great stories, always. © 2026 Master of Movie.</p><a href="./movies.html">Browse movies <span aria-hidden="true">↗</span></a></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
