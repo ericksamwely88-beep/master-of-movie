@@ -314,6 +314,8 @@ function toYouTubeEmbed(url) {
   return match ? `https://www.youtube.com/embed/${match[1]}` : url;
 }
 
+let currentTrailerMedia = null;
+
 function openTrailer(movieId) {
   const movie = catalog.movies.find((item) => item.id === movieId);
   if (!movie?.trailerUrl) return;
@@ -322,6 +324,7 @@ function openTrailer(movieId) {
   const feedback = dialog.querySelector("#trailer-error");
   feedback.textContent = "";
   playerContainer.innerHTML = "";
+  currentTrailerMedia = null;
   dialog.querySelector("#trailer-title").textContent = movie.title;
 
   if (isYouTubeUrl(movie.trailerUrl)) {
@@ -334,12 +337,15 @@ function openTrailer(movieId) {
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
     iframe.allowFullscreen = true;
     iframe.loading = "lazy";
+    iframe.setAttribute("playsinline", "");
     playerContainer.appendChild(iframe);
+    currentTrailerMedia = iframe;
   } else {
     const video = document.createElement("video");
     video.controls = true;
     video.playsInline = true;
-    video.preload = "metadata";
+    video.setAttribute("webkit-playsinline", "");
+    video.preload = "none";
     video.style.width = "100%";
     video.style.height = "100%";
     video.src = mediaUrl(movie.trailerUrl);
@@ -347,6 +353,7 @@ function openTrailer(movieId) {
       feedback.textContent = "This trailer could not be played. Check that the video is available and uses a browser-supported format such as MP4 with H.264 video.";
     }, { once: true });
     playerContainer.appendChild(video);
+    currentTrailerMedia = video;
     video.play().catch(() => {
       feedback.textContent = "The trailer is ready. Press Play to start it.";
     });
@@ -380,18 +387,21 @@ function initializeMoviesPage() {
     trailerDialog.querySelector(".dialog-close").addEventListener("click", () => trailerDialog.close());
     trailerDialog.addEventListener("close", () => {
       const playerContainer = trailerDialog.querySelector("#trailer-player");
-      const video = playerContainer.querySelector("video");
-      const iframe = playerContainer.querySelector("iframe");
-      if (video) {
+      // Dispose of any active video element fully so it cannot keep playing in background.
+      if (currentTrailerMedia && currentTrailerMedia.tagName === "VIDEO") {
+        const video = currentTrailerMedia;
         video.pause();
         video.removeAttribute("src");
         video.load();
+        video.remove();
       }
+      const iframe = playerContainer.querySelector("iframe");
       if (iframe) {
         iframe.src = "about:blank";
-        playerContainer.removeChild(iframe);
+        iframe.remove();
       }
       playerContainer.innerHTML = "";
+      currentTrailerMedia = null;
       trailerDialog.querySelector("#trailer-error").textContent = "";
     });
   }
