@@ -8,4 +8,4 @@ server/__pycache__/
 .env
 .DS_Store
 # Render / deployment
-render.yaml
+# render.yaml is intentionally committed so Render can auto-configure the service.

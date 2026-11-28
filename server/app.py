@@ -23,7 +23,7 @@ LEGACY_DB_PATH = Path(__file__).with_name("movies.sqlite3")
 LEGACY_UPLOAD_DIR = Path(__file__).with_name("uploads")
 DB_PATH = Path(os.environ.get("MOVIE_DB_PATH", DATA_DIR / "movies.sqlite3")).expanduser()
 UPLOAD_DIR = Path(os.environ.get("MOVIE_UPLOAD_DIR", DATA_DIR / "uploads")).expanduser()
-HOST = os.environ.get("MOVIE_API_HOST", "127.0.0.1")
+HOST = os.environ.get("MOVIE_API_HOST", "0.0.0.0")
 PORT = int(os.environ.get("PORT", os.environ.get("MOVIE_API_PORT", "8000")))
 ADMIN_PASSWORD_PATH = Path(
     os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config"

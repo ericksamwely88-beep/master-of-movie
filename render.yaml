@@ -1,0 +1,18 @@
+# Render.com deployment configuration for Master of Movie
+# Free plan web service (Python). Render spins the service down after inactivity;
+# the first request wakes it (may take ~30 seconds).
+
+services:
+  - type: web
+    name: master-of-movie
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python3 server/app.py"
+    envVars:
+      - key: MOVIE_API_HOST
+        value: 0.0.0.0
+      - key: MOVIE_ALLOWED_ORIGINS
+        value: https://master-of-movie.onrender.com
+      - key: MOVIE_ADMIN_PASSWORD
+        sync: false
