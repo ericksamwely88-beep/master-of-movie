@@ -341,24 +341,8 @@ function openTrailer(movieId) {
     iframe.allowFullscreen = true;
     iframe.loading = "lazy";
     iframe.setAttribute("playsinline", "");
-
-    // Wrap iframe kwenye container ambayo huchoma YouTube branding nyingine (logo, more videos, links).
-    const ytWrap = document.createElement("div");
-    ytWrap.className = "yt-embed-wrap";
-    ytWrap.style.position = "relative";
-    ytWrap.style.overflow = "hidden";
-    ytWrap.style.width = "100%";
-    ytWrap.style.height = "100%";
-    iframe.style.position = "absolute";
-    iframe.style.top = "0";
-    iframe.style.left = "0";
-    iframe.style.width = "100%";
-    iframe.style.height = "105%";
-    iframe.style.transform = "scale(1.02)";
-    iframe.style.transformOrigin = "top center";
-    ytWrap.appendChild(iframe);
-    playerContainer.appendChild(ytWrap);
-    currentTrailerMedia = ytWrap;
+    playerContainer.appendChild(iframe);
+    currentTrailerMedia = iframe;
   } else {
     const video = document.createElement("video");
     video.controls = true;
