@@ -311,7 +311,10 @@ function isYouTubeUrl(url) {
 
 function toYouTubeEmbed(url) {
   const match = url.match(/(?:watch\?v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
-  return match ? `https://www.youtube.com/embed/${match[1]}` : url;
+  if (!match) return url;
+  // modestbranding=1 -> ficha logo ya YouTube kwenye control bar
+  // rel=0 -> ona vidonge vya YouTube baada ya kuisha (hauondoe "More videos" kabisa kwenye standard embed)
+  return `https://www.youtube.com/embed/${match[1]}?modestbranding=1&rel=0&showinfo=0`;
 }
 
 let currentTrailerMedia = null;
@@ -328,7 +331,7 @@ function openTrailer(movieId) {
   dialog.querySelector("#trailer-title").textContent = movie.title;
 
   if (isYouTubeUrl(movie.trailerUrl)) {
-    const embedUrl = toYouTubeEmbed(movie.trailerUrl);
+    const embedUrl = toYouTubeEmbed(movie.trailerUrl) + (toYouTubeEmbed(movie.trailerUrl).includes("?") ? "&" : "?") + "autoplay=1&muted=1";
     const iframe = document.createElement("iframe");
     iframe.src = embedUrl;
     iframe.width = "100%";
