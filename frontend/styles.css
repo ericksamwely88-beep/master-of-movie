@@ -312,55 +312,6 @@ h1, h2, h3, p { margin-top: 0; }
 .trailer-modal #trailer-player iframe { width: 100%; height: 100%; border-radius: 5px; border: none; }
 .optional { display: inline-block; }
 
-/* ============================================================
-   BLOCK YOUTUBE BRANDING / LINKS IN TRAILER PLAYER
-   Huidhuria logo, "More videos", na zingine ambazo zinaweza
-   kupeleka mwenyeji kwenye ukurasa mwingine (youtube.com).
-   ============================================================ */
-.yt-embed-wrap {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  height: 100%;
-  border-radius: 5px;
-  background: #08080b;
-}
-
-/* Chrome iframe juu ya container ili chome sehemu zilizozingatia */
-.yt-embed-wrap iframe {
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100% !important;
-  height: 105% !important;
-  transform: scale(1.02) !important;
-  transform-origin: top center !important;
-  border: none !important;
-}
-
-/* Bar ya rangi ya nyekundi chini iliyoandaliwa ili kuhingia YouTube bottom bar
-   ("More videos", yaani logo, na vifungo vya YouTube) */
-.yt-embed-wrap::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 55px;
-  background: #08080b;
-  z-index: 2;
-  pointer-events: none;
-}
-
-/* Ficha kitu chochote kichanganya na youtube ulioanguka nje ya iframe */
-[class*="youtube"], [id*="youtube"], [class*="yt-"], [id*="yt-"] {
-  display: none !important;
-  visibility: hidden !important;
-}
-
-/* ============================================================ */
-.optional { display: inline-block; }
-
 @media (min-width: 1280px) {
   .hero { padding-left: 0; padding-right: 0; }
 }
